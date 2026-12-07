@@ -162,3 +162,5 @@ Each skill says what it needs, what it runs and when it is done. Every command-l
 2. `npm test`: the pack's tests, then the kit's. Done when both report `fail 0`.
 3. `node bin/check-generic.mjs --workspace <workspace>` against every workspace the kit is installed in. It hunts the product words that workspace's configuration and product folders name (ids, names, repos, areas, people, databases, ports, cookies, scenario ID prefixes, and each product folder's `private-terms.txt`). Done on `generic OK`. A hit means a product fact sits in the pack: move it to the config or the product folder. A deliberate exception (the author's name in this README) goes in `generic-allow.txt`, one `<file>: <word>` per line.
 4. `node install.mjs <workspace>` for each workspace, then `--check`.
+
+Every pull request is also reviewed automatically by `.github/workflows/code-review.yml` (`phassle/multi-code-review`), which runs `npm --prefix kit ci` first.
